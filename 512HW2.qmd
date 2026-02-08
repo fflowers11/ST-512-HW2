@@ -1,0 +1,29 @@
+---
+title: "512HW2"
+format: html
+---
+```{r}
+library(tidyverse)
+library(dplyr)
+```
+##Question 1
+**a**
+```{r}
+1-pf(7.04,2,9)
+```
+**b**
+```{r}
+qt(0.975,9)
+```
+**c**
+```{r}
+qt(0.995,9)
+```
+**d**
+```{r}
+qt(0.992,9)
+```
+```{r}
+qf(0.95,2,9)
+```
+##Question 2
