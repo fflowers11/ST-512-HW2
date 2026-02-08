@@ -27,3 +27,53 @@ qt(0.992,9)
 qf(0.95,2,9)
 ```
 ##Question 2
+**a**
+```{r}
+1-pf(12.73,3,12)
+```
+**b**
+```{r}
+qt(0.975,12)
+```
+**d**
+```{r}
+qtukey(0.95,4,12)/sqrt(2)
+```
+```{r}
+qt(0.996,12)
+```
+##Question 4
+**b**
+```{r}
+diameter<-factor(rep(c(0.37, 0.51, 0.71, 1.02, 1.40, 1.99), each=4))
+
+radon<-c(80,83,83,85,75,75,79,79,74,73,76,77,67,72,74,74,62,62,67,69,60,61,64,66)
+
+orifice_data <-data.frame(diameter, radon)
+```
+
+```{r}
+orifice_data |>
+  group_by(diameter) |>
+  summarise(mean_radon = mean(radon), sd_radon = sd(radon))
+```
+**c**
+```{r}
+model<- aov(radon ~ diameter, data = orifice_data)
+
+summary(model)
+```
+**d**
+```{r}
+qqnorm(residuals(model), main = "Normal Q-Q Plot of Residuals", 
+       sub = "Farah Flowers")
+
+qqline(residuals(model))
+```
+**e**
+```{r}
+plot(fitted(model), residuals(model), xlab = "Fitted Values", ylab = "Residuals", main = "Residual Radon Release Plot", 
+     sub = "Farah Flowers")
+abline(h=0, col= "pink")
+```
+
